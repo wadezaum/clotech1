@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clotech - Feito para qualquer ocasião!</title>
+    <!-- Inclui o Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Link para a fonte Poppins do Google Fonts (similar ao design) -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Inclui a biblioteca Lucide Icons via CDN para ícones (se necessário, embora o design não mostre muitos) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Configuração do Tailwind para usar a fonte Poppins e cores personalizadas -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        // Cores baseadas na imagem fornecida
+                        darkBg: '#1A1A1A', // Fundo principal escuro
+                        lightText: '#FFFFFF', // Texto claro
+                        mediumText: '#CCCCCC', // Texto secundário mais claro
+                        cardBg: '#FFFFFF', // Fundo dos cards
+                        cardBorder: '#E0E0E0', // Borda sutil dos cards
+                        greenAccent: '#6B8E23', // Verde militar para destaque
+                        blackButton: '#000000', // Botão preto
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos personalizados para garantir que as imagens de fundo cubram a seção */
+        .bg-cover-center {
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Estilo para o fundo da seção Hero com imagem */
+        .hero-bg-image {
+            background-image: url('https://placehold.co/1920x1080/1A1A1A/FFFFFF?text=Fundo+Hero+Clotech'); /* Placeholder para o fundo do hero */
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Estilo para a sobreposição escura no hero */
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5); /* Escurece a imagem de fundo */
+        }
+
+        /* Estilo para as imagens de produto flutuantes */
+        .floating-image {
+            position: absolute;
+            top: 50%;
+            right: 10%; /* Ajuste conforme necessário para o posicionamento */
+            transform: translateY(-50%);
+            z-index: 10;
+            width: 200px; /* Tamanho da imagem flutuante */
+            height: auto;
+            /* Adiciona um efeito de desfoque e sombra para simular o do Canva */
+            filter: blur(0.5px) drop-shadow(0 10px 15px rgba(0,0,0,0.3));
+            opacity: 0.9;
+        }
+
+        /* Ajuste para mobile da imagem flutuante no hero */
+        @media (max-width: 768px) {
+            .floating-image {
+                position: relative; /* Volta para posicionamento normal em mobile */
+                top: auto;
+                right: auto;
+                transform: none;
+                margin-top: 2rem; /* Espaçamento abaixo do texto */
+                width: 150px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans text-lightText antialiased bg-darkBg">
+
+    <!-- Hero Section -->
+    <section id="home" class="relative hero-bg-image min-h-screen flex items-center justify-center text-center p-6 md:p-12 overflow-hidden">
+        <div class="hero-overlay"></div>
+        <div class="relative z-20 flex flex-col md:flex-row items-center justify-center w-full max-w-7xl mx-auto">
+            <!-- Conteúdo principal do Hero -->
+            <div class="md:w-1/2 text-left md:pr-12">
+                <h1 class="text-6xl md:text-7xl font-extrabold leading-tight mb-4 drop-shadow-lg">
+                    Clotech
+                </h1>
+                <p class="text-xl md:text-2xl text-mediumText mb-8 drop-shadow-md">
+                    Feito para qualquer ocasião!
+                </p>
+                <!-- A imagem do homem sorrindo no fundo -->
+                <img src="https://placehold.co/800x600/1A1A1A/FFFFFF?text=Homem+Sorindo+Fundo" alt="Homem Sorrindo" class="absolute inset-0 w-full h-full object-cover opacity-30 z-0">
+            </div>
+            <!-- Imagem da camiseta flutuante (posicionada absolutamente) -->
+            <img src="https://placehold.co/200x250/000000/FFFFFF?text=Camiseta+Preta" alt="Camiseta Preta" class="floating-image hidden md:block">
+        </div>
+    </section>
+
+    <!-- Content Section: Intro Text -->
+    <section class="bg-cardBg text-darkBg py-16 md:py-24 px-6 md:px-12 rounded-lg mx-4 md:mx-8 -mt-12 relative z-20 shadow-lg">
+        <div class="container mx-auto max-w-4xl text-center">
+            <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                Somos a camiseta que você precisa para todas as suas ocasiões, com a tecnologia para te deixar confortável, segura e estilosa, por enquanto na cor preta.
+            </p>
+        </div>
+    </section>
+
+    <!-- Feature Section 1: Verde Militar -->
+    <section class="py-16 md:py-24 px-6 md:px-12">
+        <div class="container mx-auto max-w-7xl flex flex-col md:flex-row items-center justify-center gap-12">
+            <div class="md:w-1/2 flex justify-center">
+                <img src="https://placehold.co/600x400/6B8E23/FFFFFF?text=Mulher+Camiseta+Verde" alt="Mulher com camiseta verde militar" class="rounded-lg shadow-xl max-w-full h-auto">
+            </div>
+            <div class="md:w-1/2 text-center md:text-left">
+                <h2 class="text-4xl font-bold text-lightText mb-4">Verde militar</h2>
+                <p class="text-lg text-mediumText leading-relaxed">
+                    Pode ser usada na academia, por baixo de roupas sociais e até mesmo no seu dia a dia!
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feature Section 2: Preto Básico -->
+    <section class="py-16 md:py-24 px-6 md:px-12">
+        <div class="container mx-auto max-w-7xl flex flex-col md:flex-row items-center justify-center gap-12">
+            <div class="md:w-1/2 text-center md:text-left">
+                <h2 class="text-4xl font-bold text-lightText mb-4">Preto básico</h2>
+                <p class="text-lg text-mediumText leading-relaxed">
+                    Pode ser usada na academia, por baixo de roupas sociais e até mesmo no seu dia a dia!
+                </p>
+            </div>
+            <div class="md:w-1/2 flex justify-center">
+                <img src="https://placehold.co/600x400/000000/FFFFFF?text=Homem+Camiseta+Preta" alt="Homem com camiseta preta" class="rounded-lg shadow-xl max-w-full h-auto">
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section: Why Buy Clotech -->
+    <section class="py-16 md:py-24 px-6 md:px-12 text-center">
+        <div class="container mx-auto max-w-7xl">
+            <h2 class="text-4xl font-bold text-lightText mb-4">Por que comprar Clotech?</h2>
+            <p class="text-lg text-mediumText mb-12">
+                Separamos os motivos de ter uma camiseta da Clotech
+            </p>
+            <img src="https://placehold.co/250x300/000000/FFFFFF?text=Camiseta+Preta+Central" alt="Camiseta Preta Central" class="mx-auto mb-12 rounded-lg shadow-lg">
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- Card 1 -->
+                <div class="bg-cardBg p-8 rounded-lg shadow-lg text-darkBg text-left border border-cardBorder">
+                    <h3 class="text-2xl font-semibold mb-2">Tecido Premium</h3>
+                    <p class="text-secondary">
+                        Tecido de alta qualidade, macio ao toque e durável.
+                    </p>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-cardBg p-8 rounded-lg shadow-lg text-darkBg text-left border border-cardBorder">
+                    <h3 class="text-2xl font-semibold mb-2">Preço</h3>
+                    <p class="text-secondary">
+                        Preço justo e acessível para todos os bolsos.
+                    </p>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-cardBg p-8 rounded-lg shadow-lg text-darkBg text-left border border-cardBorder">
+                    <h3 class="text-2xl font-semibold mb-2">Requerimentos</h3>
+                    <p class="text-secondary">
+                        Atende a todos os seus requerimentos de conforto e estilo.
+                    </p>
+                </div>
+                <!-- Card 4 -->
+                <div class="bg-cardBg p-8 rounded-lg shadow-lg text-darkBg text-left border border-cardBorder">
+                    <h3 class="text-2xl font-semibold mb-2">Segurança para você</h3>
+                    <p class="text-secondary">
+                        Segurança e confiança em cada uso.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-16 md:py-24 px-6 md:px-12 bg-cardBg text-darkBg">
+        <div class="container mx-auto max-w-7xl text-center">
+            <h2 class="text-4xl font-bold mb-12">Depoimentos</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Depoimento 1 -->
+                <div class="bg-white p-8 rounded-lg shadow-lg flex flex-col items-center text-center">
+                    <img src="https://placehold.co/80x80/E0E0E0/000000?text=Avatar" alt="Avatar Cliente 1" class="rounded-full w-20 h-20 mb-4 object-cover">
+                    <p class="font-semibold text-xl mb-2">Jessica Stones</p>
+                    <p class="italic text-secondary leading-relaxed">
+                        "Meu surpreendeu a qualidade do tecido, muito bom, super confortável, super recomendo a todos, minha compra."
+                    </p>
+                </div>
+                <!-- Depoimento 2 -->
+                <div class="bg-white p-8 rounded-lg shadow-lg flex flex-col items-center text-center">
+                    <img src="https://placehold.co/80x80/E0E0E0/000000?text=Avatar" alt="Avatar Cliente 2" class="rounded-full w-20 h-20 mb-4 object-cover">
+                    <p class="font-semibold text-xl mb-2">Lucas Flores</p>
+                    <p class="italic text-secondary leading-relaxed">
+                        "Tecido pesado e de alta qualidade, muito bom, super recomendo a todos, minha compra."
+                    </p>
+                </div>
+                <!-- Depoimento 3 -->
+                <div class="bg-white p-8 rounded-lg shadow-lg flex flex-col items-center text-center">
+                    <img src="https://placehold.co/80x80/E0E0E0/000000?text=Avatar" alt="Avatar Cliente 3" class="rounded-full w-20 h-20 mb-4 object-cover">
+                    <p class="font-semibold text-xl mb-2">Jefferson Lima</p>
+                    <p class="italic text-secondary leading-relaxed">
+                        "Uso a duas semanas e estou amando, super recomendo a todos, minha compra."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-darkBg text-mediumText py-8 text-center border-t border-gray-700">
+        <div class="container mx-auto px-6">
+            <p class="text-lg font-bold text-lightText mb-2">Clotech</p>
+            <p>&copy; 2023. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Inicializa os ícones Lucide (se houver algum no futuro)
+        document.addEventListener('DOMContentLoaded', function() {
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
